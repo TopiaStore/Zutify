@@ -16,10 +16,10 @@ const CSP = [
   "font-src 'self' data:",
   // HTTPS personal/licensed video remains an explicitly supported user feature.
   "media-src 'self' blob: https:",
-  "connect-src 'self' https://challenges.cloudflare.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com https://rikimusicfy.firebaseapp.com https://www.youtube.com https://*.googlevideo.com",
-  "frame-src https://challenges.cloudflare.com https://rikimusicfy.firebaseapp.com https://accounts.google.com https://www.youtube.com https://www.youtube-nocookie.com",
+  "connect-src 'self' https://challenges.cloudflare.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com https://zutify-80586.firebaseapp.com https://www.youtube.com https://*.googlevideo.com",
+  "frame-src https://challenges.cloudflare.com https://zutify-80586.firebaseapp.com https://accounts.google.com https://www.youtube.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'",
-  "form-action 'self' https://accounts.google.com https://rikimusicfy.firebaseapp.com",
+  "form-action 'self' https://accounts.google.com https://zutify-80586.firebaseapp.com",
   "frame-ancestors 'none'", 'upgrade-insecure-requests'
 ].join('; ');
 const API_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
