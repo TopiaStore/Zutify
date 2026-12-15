@@ -1,0 +1,47 @@
+#root { min-height: 100vh; min-height: 100dvh; }
+.app-shell { min-height: 100vh; min-height: 100dvh; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse 56% 64% at 0% 8%, #f2f3f2 0%, transparent 76%), radial-gradient(ellipse 48% 55% at 101% 6%, #e0e3ec 0%, transparent 82%), radial-gradient(ellipse 52% 43% at 77% 99%, #dfe2eb 0%, transparent 76%), linear-gradient(122deg, #ecedee 8%, var(--bg-soft) 56%, var(--bg-soft) 100%); }
+.ambient-field { position: absolute; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.ambient-field i { position: absolute; display: block; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 0 13px 5px rgba(214,229,251,.7); }
+.ambient-field i:nth-child(1) { width: 13px; height: 13px; left: 3.4%; top: 5.9%; }
+.ambient-field i:nth-child(2) { width: 12px; height: 12px; left: 6.8%; top: 2.1%; }
+.ambient-field i:nth-child(3) { width: 19px; height: 19px; left: 17%; top: 6%; }
+.ambient-field i:nth-child(4) { width: 18px; height: 18px; right: 14.7%; top: 3.7%; }
+.ambient-field i:nth-child(5) { width: 14px; height: 14px; right: 4.2%; top: 4.7%; }
+.ambient-field i:nth-child(6) { width: 14px; height: 14px; left: 3.3%; bottom: 1%; }
+.ambient-field i:nth-child(7) { width: 10px; height: 10px; left: 6.1%; bottom: 1%; background: #ffebf5; box-shadow: 0 0 11px 5px rgba(255,221,235,.72); }
+.ambient-field i:nth-child(8) { width: 8px; height: 8px; left: 11.8%; bottom: 1.5%; }
+.ambient-field i:nth-child(9) { width: 12px; height: 12px; left: 14.6%; bottom: 1.5%; }
+
+.showcase { width: min(1512px, calc(100% - 56px)); margin: 0 auto; padding: 58px 0 42px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.showcase-column { min-width: 0; animation: panel-appear .75s var(--ease) both; }
+.showcase-column:nth-child(2) { animation-delay: 65ms; }
+.showcase-column:nth-child(3) { animation-delay: 130ms; }
+.showcase-column:nth-child(4) { animation-delay: 195ms; }
+.showcase-column:nth-child(5) { animation-delay: 260ms; }
+.showcase-heading { margin: 0 0 19px; min-height: 38px; font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -.048em; text-align: center; white-space: nowrap; color: var(--ink); }
+.app-panel { height: 716px; position: relative; overflow: hidden; border-radius: var(--radius-panel); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-panel); }
+.app-panel--search { background: linear-gradient(160deg, #ffffff 0%, #f7fafe 100%); }
+.app-panel--charts { background: linear-gradient(155deg, #e9ebef 0%, var(--bg-soft) 73%, #e5e7ed 100%); }
+.app-panel--library { background: linear-gradient(160deg, #ffffff 0%, #f8fbff 100%); }
+.app-panel--profile { background: linear-gradient(148deg, #eff0f5 0%, var(--bg-soft) 100%); }
+@media (min-width: 621px) {
+  .showcase--navigated .showcase-column.is-current .app-panel { outline: 2px solid rgba(112,151,164,.58); outline-offset: 3px; }
+  .showcase--navigated .showcase-column.is-current .showcase-heading { color: #597e8b; transition: color .3s ease; }
+}
+.panel-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; padding: 19px 18px 92px; }
+.panel-scroll::-webkit-scrollbar, .scroll-rail::-webkit-scrollbar { display: none; }
+.app-panel--home .panel-scroll { padding-bottom: 161px; }
+.scroll-rail { display: flex; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.scroll-rail > * { scroll-snap-align: start; flex: none; }
+@keyframes panel-appear { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes content-reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.home-section.is-revealed, .search-section.is-revealed, .chart-card.is-revealed, .chart-ranking.is-revealed, .profile-section.is-revealed, .library-music-grid.is-revealed { animation: content-reveal .55s var(--ease) both; }
+
+
+                                                                                
+@media (min-width: 621px) {
+  .showcase-column { transition: opacity .38s var(--ease), transform .38s var(--ease); }
+  .showcase-column.is-current .app-panel { animation: panel-focus .42s var(--ease) both; }
+  .showcase--navigated .showcase-column:not(.is-current) .app-panel { opacity: .92; }
+}
+@keyframes panel-focus { from { opacity: .72; transform: translateY(8px) scale(.994); } to { opacity: 1; transform: none; } }

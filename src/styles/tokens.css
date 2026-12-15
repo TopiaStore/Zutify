@@ -1,0 +1,104 @@
+                                                                             
+                                    
+                                                                 
+                                                                        
+                                                                                
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+
+                                                              
+  --bg: #eef2f7;
+  --bg-soft: #f5f8fc;
+  --surface: #ffffff;
+  --surface-2: #f7fafd;
+  --surface-strong: #ffffff;
+  --surface-ink: #ffffff;
+
+            
+  --ink: #0f172a;
+  --ink-soft: #33415c;
+  --muted: #64748b;
+  --muted-2: #94a3b8;
+
+                                           
+  --accent: #2f6fed;
+  --accent-strong: #1f57c8;
+  --accent-soft: #a9c4f8;
+  --accent-tint: #e8f0fe;
+  --accent-ink: #10254a;
+  --accent-glow: rgba(47, 111, 237, .26);
+  --heading-navy: #1d2b45;
+
+                        
+  --border: rgba(255, 255, 255, .9);
+  --line: rgba(30, 58, 108, .12);
+  --shadow-panel: 0 18px 40px rgba(24, 45, 88, .12), 0 2px 8px rgba(24, 45, 88, .06), inset 0 1px 0 rgba(255, 255, 255, .9);
+  --shadow-raised: 0 10px 22px rgba(24, 45, 88, .12), 0 2px 6px rgba(24, 45, 88, .06);
+  --shadow-soft: 0 4px 12px rgba(24, 45, 88, .09), 0 1px 3px rgba(24, 45, 88, .05);
+  --shadow-inset: inset 0 1px 2px rgba(24, 45, 88, .07);
+
+                      
+  --radius-sm: 16px;
+  --radius-md: 21px;
+  --radius-lg: 28px;
+  --radius-panel: 32px;
+
+             
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --tabbar-stiffness: 230;
+  --tabbar-damping: 29;
+
+                    
+  --glass-pill: rgba(255, 255, 255, .78);
+  --glass-edge: rgba(255, 255, 255, .98);
+  --glass-icon: #52627c;
+  --glass-label: #6b7a94;
+  --glass-radius: 26px;
+  --tabbar-height: 96px;
+  --nav-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  --player-nav-gap: 18px;
+  --mini-player-height: 64px;
+  --mini-player-bottom: calc(var(--nav-bottom) + var(--tabbar-height) + var(--player-nav-gap));
+  --content-bottom-space: calc(var(--mini-player-bottom) + var(--mini-player-height) + 24px);
+  --tabbar-ease: cubic-bezier(.22, 1, .36, 1);
+  --tabbar-duration: 340ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; }
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+                                                                              
+button, a, [role='button'], label, input, select, textarea, summary {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+button:focus-visible, input:focus-visible, a:focus-visible, [role='button']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+::selection { background: var(--accent-soft); color: var(--ink); }
+input, textarea { accent-color: var(--accent); }
+
+img { display: block; max-width: 100%; background: #e9eef6; }
+                                                                        
+.artwork-image { opacity: 1; transition: opacity .28s ease; }
+.artwork-image.is-loading { opacity: .55; background: linear-gradient(110deg, #e9eef6 8%, #f7fafd 28%, #e9eef6 48%); background-size: 200% 100%; animation: image-placeholder 1.6s linear infinite; }
+.artwork-image.is-ready { animation: none; }
+svg { flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; z-index: 120; top: -80px; left: 18px; padding: 11px 16px; background: var(--ink); color: white; border-radius: 12px; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+@keyframes image-placeholder { to { background-position-x: -200%; } }

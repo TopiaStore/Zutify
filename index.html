@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Zutify — pemutar musik dengan pencarian, lirik tersinkron, halaman artis, chart, dan pustaka offline." />
+    <title>Zutify — musik, lirik, dan pustakamu</title>
+    <link rel="canonical" href="https://zutify-pi.vercel.app/" />
+    <meta property="og:type" content="music.app" />
+    <meta property="og:site_name" content="Zutify" />
+    <meta property="og:title" content="Zutify — musik, lirik, dan pustakamu" />
+    <meta property="og:description" content="Cari lagu, buka halaman artis, ikuti lirik tersinkron, dan dengarkan offline. Masuk untuk mulai mendengarkan." />
+    <meta property="og:url" content="https://zutify-pi.vercel.app/" />
+    <meta property="og:image" content="https://zutify-pi.vercel.app/og-image.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Zutify — musik, lirik, dan pustakamu" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zutify — musik, lirik, dan pustakamu" />
+    <meta name="twitter:description" content="Cari lagu, buka halaman artis, ikuti lirik tersinkron, dan dengarkan offline." />
+    <meta name="twitter:image" content="https://zutify-pi.vercel.app/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/icons/zutify-v1.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/icons/zutify-v1-64.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/zutify-v1-512.png" />
+    <link rel="apple-touch-icon" href="/icons/zutify-v1-180.png" />
+    <link rel="preload" as="image" href="/assets/brand/zutify-v1.webp" fetchpriority="high" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="Zutify" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zutify" />
+    <meta name="format-detection" content="telephone=no" />
+    <style>
+      /* Warna latar awal supaya tidak ada kedipan putih sebelum React siap. */
+      html { background: #eef2f7; }
+      @media (prefers-color-scheme: dark) { html { background: #0a0a0c; } }
+      /* Skeleton awal: tampil sampai aplikasi memasang kontennya. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: max(24px, env(safe-area-inset-top)) 18px 18px;
+        background: #eef2f7;
+        z-index: 5;
+        transition: opacity .18s ease;
+      }
+      #boot.is-ready { opacity: 0; pointer-events: none; }
+      #boot .b-title { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; }
+      #boot .b-symbol { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; gap: 3px; border-radius: 14px; background: #e5edfc; color: #2f6fed; }
+      #boot .b-symbol i { width: 3px; height: 17px; border-radius: 4px; background: currentColor; animation: b-notes .7s ease-in-out infinite alternate; }
+      #boot .b-symbol i:nth-child(2) { height: 24px; animation-delay: -.4s; }
+      #boot .b-symbol i:nth-child(3) { animation-delay: -.2s; }
+      #boot .b-symbol i:nth-child(4) { height: 21px; animation-delay: -.5s; }
+      @keyframes b-notes { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+      #boot .b-brand { width: 132px; height: 22px; border-radius: 8px; }
+      #boot .b-line, #boot .b-card, #boot .b-brand {
+        background: #e3e9f2;
+        /* Opacity-only keyframes keep this skeleton on the compositor. */
+        animation: b-shimmer .85s ease-in-out infinite alternate;
+      }
+      #boot .b-line { height: 16px; border-radius: 8px; }
+      #boot .b-line:nth-of-type(2) { width: 62%; }
+      #boot .b-row { display: flex; gap: 12px; margin-top: 6px; }
+      #boot .b-card { width: 148px; height: 148px; border-radius: 16px; flex: none; }
+      @keyframes b-shimmer { from { opacity: .52; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { #boot, #boot * { animation: none !important; transition: none !important; } }
+      .noscript-note {
+        position: fixed; inset: 0; display: grid; place-items: center; padding: 24px;
+        font: 600 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d2b45;
+        background: #eef2f7; text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="boot" aria-hidden="true">
+      <div class="b-title"><span class="b-symbol"><i></i><i></i><i></i><i></i></span><div class="b-brand"></div></div>
+      <div class="b-line"></div>
+      <div class="b-line"></div>
+      <div class="b-row"><div class="b-card"></div><div class="b-card"></div></div>
+    </div>
+    <noscript>
+      <div class="noscript-note">Zutify membutuhkan JavaScript untuk memutar musik. Aktifkan JavaScript lalu muat ulang halaman ini.</div>
+    </noscript>
+    <script src="/boot.js" defer></script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

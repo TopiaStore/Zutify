@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Liquid – Button & Bottom Tabs</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+#gl-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.scaffold{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:24px 36px;touch-action:none}
+.liquid-button{position:relative;height:48px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:400;color:#000;cursor:pointer;touch-action:none;white-space:nowrap;will-change:transform}
+.bottom-tabs-col{display:flex;flex-direction:column;gap:32px;width:100%;max-width:420px}
+.liquid-tabs-root{position:relative;width:100%;height:64px;display:flex;align-items:center;touch-action:none}
+.liquid-tabs-row{position:relative;width:100%;height:64px;padding:4px;display:flex;align-items:center;border-radius:999px}
+.liquid-tab-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border-radius:999px;position:relative;z-index:2;color:transparent}
+.liquid-tabs-pill-hit{position:absolute;top:4px;left:4px;height:56px;border-radius:999px;z-index:3;cursor:grab;touch-action:none}
+.liquid-tabs-pill-hit:active{cursor:grabbing}
+.hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(0,0,0,.45);color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;backdrop-filter:blur(8px)}
+</style>
+</head>
+<body>
+<canvas id="gl-canvas"></canvas>
+<div class="scaffold">
+  <div id="transparent-btn" class="liquid-button" role="button" tabindex="0">Transparent Liquid Button</div>
+  <div id="bottom-tabs-col" class="bottom-tabs-col"></div>
+</div>
+<div class="hint">Drag pill • tap tab • tekan button</div>
+<script>
+/* diambil dari file kamu – hanya Button + Bottom Tabs, sudah tanpa scaffold lain */
+</script>
+</body>
+</html>

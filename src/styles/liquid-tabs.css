@@ -1,0 +1,162 @@
+                                                                         
+                                                                     
+                                                
+                                                                                  
+.liquid-tabs-root {
+  --liquid-tabs-ink: #000000;
+  --liquid-tabs-active: #0088ff;
+  --liquid-tabs-capsule: rgba(250, 250, 250, .4);
+  --liquid-tabs-edge: rgba(255, 255, 255, .70);
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 999px;
+  isolation: isolate;
+  background: var(--liquid-tabs-capsule);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(8px) saturate(150%);
+  box-shadow:
+    0 9px 22px rgba(0, 0, 0, .12),
+    inset 0 0 0 1.5px rgba(255, 255, 255, .8),
+    inset 0 1px 2px rgba(255, 255, 255, .5);
+  touch-action: none;
+}
+
+                                                                               
+                                                          
+.liquid-tabs-root[data-refraction="true"] .liquid-tabs-pill {
+  -webkit-backdrop-filter: url(#liquid-tabs-refraction);
+  backdrop-filter: url(#liquid-tabs-refraction);
+}
+.liquid-tabs-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.liquid-tabs-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.liquid-tab-item {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--liquid-tabs-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s ease, transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.liquid-tab-item > svg { width: 28px; height: 28px; display: block; flex: none; transition: transform .22s cubic-bezier(.22, 1, .36, 1); }
+
+.liquid-tab-item > span { font-size: 12px; line-height: 1; font-weight: 400; letter-spacing: 0; }
+.liquid-tab-item[data-active="true"] { color: var(--liquid-tabs-active); }
+.liquid-tab-item[data-active="true"] > span { font-weight: 400; }
+.liquid-tab-item:active { transform: scale(.96); }
+.liquid-tab-item:focus-visible { outline: 2px solid var(--liquid-tabs-active); outline-offset: -4px; }
+
+                                                                             
+                                                                               
+                                                       
+.liquid-tabs-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: calc(100% / 4);
+  height: 56px;
+  border-radius: 999px;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  background: rgba(0, 0, 0, .10);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  will-change: transform;
+}
+                                                                          
+.liquid-tabs-pill {
+  scale: var(--liquid-stretch, 1);
+  transition: scale .18s cubic-bezier(.22, 1, .36, 1);
+}
+
+                                                                               
+                                                                                    
+.liquid-tabs-row { cursor: grab; touch-action: none; }
+.liquid-tabs-row:active { cursor: grabbing; }
+
+                                                            
+.liquid-tabs-root[data-refraction="false"] .liquid-tabs-pill { background: rgba(0, 0, 0, .10); }
+
+                                                                              
+html[data-theme="dark"] .liquid-tabs-root,
+.dark .liquid-tabs-root {
+  --liquid-tabs-ink: #f5f8fc;
+  --liquid-tabs-active: #0091ff;
+  --liquid-tabs-capsule: rgba(18, 18, 18, .48);
+  --liquid-tabs-edge: rgba(255, 255 255, .16);
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / .45),
+    inset 0 1px 0 rgb(255 255 255 / .12),
+    inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+html[data-theme="dark"] .liquid-tabs-pill,
+.dark .liquid-tabs-pill {
+  background:
+    radial-gradient(60% 60% at 30% 25%, rgb(255 255 255 / .22), rgb(255 255 255 / 0) 70%),
+    rgb(255 255 255 / .10);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .18),
+    inset 0 0 12px rgb(255 255 255 / .12),
+    0 8px 20px rgb(0 0 0 / .35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-tab-item { transition: none; }
+  .liquid-tabs-pill { transition: transform .2s linear; }
+}
+
+
+                                                       
+.app-shell--focused .search-dock__navigation { width: min(460px, calc(100% - 28px)); bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+
+                                                                            
+                                                                                
+                                                                            
+.app-shell--focused .search-dock__navigation::before { background: none; }
+.reference-navbar { position: relative; width: 100%; height: 72px; }
+.reference-navbar::before {
+  content: ''; position: absolute; inset: 0; border-radius: 999px;
+  transform: var(--reference-glass-transform, none);
+  background: rgba(255, 255, 255, .28);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset 0 1px 2px rgba(255,255,255,.5), 0 7px 20px rgba(25,38,60,.13);
+  pointer-events: none;
+}
+html[data-theme="dark"] .reference-navbar::before, .dark .reference-navbar::before {
+  background: rgba(25, 27, 32, .32);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 1px 2px rgba(255,255,255,.18), 0 7px 20px rgba(0,0,0,.2);
+}
+.reference-navbar__canvas { position: absolute; width: calc(100% + 104px); height: 172px; top: -50px; left: -52px; display: block; pointer-events: none; }
+.reference-navbar__root { position: relative; width: 100%; height: 72px; display: flex; align-items: center; touch-action: none; }
+.reference-navbar__root .liquid-tabs-row { position: relative; width: 100%; height: 72px; padding: 4px; display: flex; align-items: center; border-radius: 999px; }
+.reference-navbar__root .liquid-tab-item { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; border-radius: 999px; position: relative; z-index: 2; color: transparent; }
+.reference-navbar__root .liquid-tabs-pill-hit { position: absolute; top: 4px; left: 4px; height: 64px; border-radius: 999px; z-index: 3; cursor: grab; touch-action: none; }
+.reference-navbar__root .liquid-tabs-pill-hit:active { cursor: grabbing; }

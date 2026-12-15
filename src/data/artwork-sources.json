@@ -1,0 +1,295 @@
+{
+  "description": "Album covers and real artist portraits from the existing YouTube Music search API. Downloaded as square local JPEGs for reliable UI, offline caching and Media Session.",
+  "images": [
+    {
+      "kind": "album",
+      "title": "Hati-Hati di Jalan",
+      "artist": "Tulus",
+      "album": "Manusia",
+      "src": "/assets/albums/tulus-manusia.jpg",
+      "source": "https://yt3.googleusercontent.com/0LkNos-al_3gRdfeVnsoULGEInj8_1uQkE4p9nT_6heSYKzO2emQrqm-XcexNEhl_sfTueS-gT45yoQ=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "E7kHvjvU6JY",
+      "providerTitle": "Hati-Hati di Jalan"
+    },
+    {
+      "kind": "album",
+      "title": "Monokrom",
+      "artist": "Tulus",
+      "album": "Monokrom",
+      "src": "/assets/albums/tulus-monokrom.jpg",
+      "source": "https://yt3.googleusercontent.com/SJTWzxOnk0D_TIfYfkcIUzlYbSB5P8QtPYfdjRt3cBeyMk-0cuxdxTIXYp45ghLEhjEvnUpakX8scPgN=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "1RrF6Ee_io0",
+      "providerTitle": "Monokrom"
+    },
+    {
+      "kind": "album",
+      "title": "Bertaut",
+      "artist": "Nadin Amizah",
+      "album": "Selamat Ulang Tahun",
+      "src": "/assets/albums/nadin-amizah-selamat-ulang-tahun.jpg",
+      "source": "https://yt3.googleusercontent.com/GqOaVqLeFqCwOvALWcVGmyAQN50fm57TCKvooibOVkDS56FS7dFPZmAO90VOOWJFfMXmg_3y8Y-2X1I87w=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "Xh93FL06JwQ",
+      "providerTitle": "Bertaut"
+    },
+    {
+      "kind": "album",
+      "title": "Evaluasi",
+      "artist": "Hindia",
+      "album": "Menari Dengan Bayangan",
+      "src": "/assets/albums/hindia-menari-dengan-bayangan.jpg",
+      "source": "https://yt3.googleusercontent.com/7v11omfKA2rNdTbuQSe1IKvhI3V-gIfONog7SOdHdM1cLpF1WS9H-zvJfTPLF_v0NtPV4e90R6Evdfv6kQ=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "_BJpBN9ZReQ",
+      "providerTitle": "Evaluasi"
+    },
+    {
+      "kind": "album",
+      "title": "Sisa Rasa",
+      "artist": "Mahalini",
+      "album": "fábula",
+      "src": "/assets/albums/mahalini-fabula.jpg",
+      "source": "https://yt3.googleusercontent.com/dca67HvZTqlOuKgfPkADCZ4SYDdwm4B-TfWzYIvBLhF7ycFsHcqGmeMYJ3v6n0emRBsga1If93iiFWs=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "psmHyNjAjIY",
+      "providerTitle": "Sisa Rasa"
+    },
+    {
+      "kind": "album",
+      "title": "Sorai",
+      "artist": "Nadin Amizah",
+      "album": "Sorai",
+      "src": "/assets/albums/nadin-amizah-sorai.jpg",
+      "source": "https://yt3.googleusercontent.com/kWvUv5-G8JjmVb2GedOOKftMdwlKCaLZc2zQ9i5AWerET5_RkvNl0X_o-5klUCT1QV9yud7F0tQUHLY=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "9QtRcfQ0kyY",
+      "providerTitle": "Sorai"
+    },
+    {
+      "kind": "album",
+      "title": "Dunia Tipu-Tipu",
+      "artist": "Yura Yunita",
+      "album": "Tutur Batin",
+      "src": "/assets/albums/yura-yunita-tutur-batin.jpg",
+      "source": "https://yt3.googleusercontent.com/zgosecm9MeqTcpI9xFunL3vFc0D26fbk8FjCXtsjLg0OXwxFBz-Reg_un_cm2cwrlUsCRIEaadR8xryYXw=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "mzyzE6r1Sog",
+      "providerTitle": "Dunia Tipu-Tipu"
+    },
+    {
+      "kind": "album",
+      "title": "Kali Kedua",
+      "artist": "Raisa",
+      "album": "Handmade",
+      "src": "/assets/albums/raisa-handmade.jpg",
+      "source": "https://yt3.googleusercontent.com/72PTiSfq2W-KPy1fFbRuT8lc92XZtQe2dMRgDOW-TEikQgpuUw82uzn79iotI20HtT8SQ-oHS2vLwSgq=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "UnHPk4yyPVQ",
+      "providerTitle": "Kali Kedua"
+    },
+    {
+      "kind": "album",
+      "title": "Merasa Indah",
+      "artist": "Tiara Andini",
+      "album": "Tiara Andini",
+      "src": "/assets/albums/tiara-andini-tiara-andini.jpg",
+      "source": "https://yt3.googleusercontent.com/bd8FMEVr9WvJxUYVejxWFQkYoClOfR3z6QzQQSxs1hAfazvKPXIdLyWmYLmZMl3PPEaCDx-FtP5G1yw=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "vGo8uPLUD8U",
+      "providerTitle": "Merasa Indah"
+    },
+    {
+      "kind": "album",
+      "title": "Lantas",
+      "artist": "Juicy Luicy",
+      "album": "Sentimental",
+      "src": "/assets/albums/juicy-luicy-sentimental.jpg",
+      "source": "https://yt3.googleusercontent.com/UtChIHcrjSiHytaslG9Gy77w-OVURTYVGuT37cR7hNLb93bEEUdDhyGd5gwUX6AOBEBLTRZIflmnX19f3Q=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "M4YpWWj_IWs",
+      "providerTitle": "Lantas"
+    },
+    {
+      "kind": "album",
+      "title": "Satu Bulan",
+      "artist": "Bernadya",
+      "album": "Terlintas",
+      "src": "/assets/albums/bernadya-terlintas.jpg",
+      "source": "https://yt3.googleusercontent.com/Uf_KmzeaQQa2N8Ep9thCOc8sPPvaF-3J4F58JkK4xEbQrmiy8u63oeNJ7RxV6n0FGQHTs4EncmgFeMA=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "z-XHpftdXEE",
+      "providerTitle": "Satu Bulan"
+    },
+    {
+      "kind": "album",
+      "title": "Komang",
+      "artist": "Raim Laode",
+      "album": "Komang",
+      "src": "/assets/albums/raim-laode-komang.jpg",
+      "source": "https://yt3.googleusercontent.com/1xvxPYTeklWynttwT6IFWJT6RqPezqWxEvkhoXw7gZrwDozmvhH-yKrHdYDxtMBMewYGI4FjIPYHSPSQ=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "M2QKS9tte9g",
+      "providerTitle": "Komang"
+    },
+    {
+      "kind": "album",
+      "title": "Pesan Terakhir",
+      "artist": "Lyodra",
+      "album": "Lyodra",
+      "src": "/assets/albums/lyodra-lyodra.jpg",
+      "source": "https://yt3.googleusercontent.com/BcLlLytu-3k6fNe3o1tspK2vLDBAWsQCRPUtxKAd2m6e-oL7P2U59S-YVak55POYO0sJGdxWCW1o8KLN=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "9YPX7WjPDp8",
+      "providerTitle": "Pesan Terakhir"
+    },
+    {
+      "kind": "album",
+      "title": "Rehat",
+      "artist": "Kunto Aji",
+      "album": "Mantra Mantra",
+      "src": "/assets/albums/kunto-aji-mantra-mantra.jpg",
+      "source": "https://yt3.googleusercontent.com/8pPB6K7MEWxealIvdJJU7dRwABN6R9HapPIefvkU3Mjz1egc0GsGfeLtzp9Xog-k10fXV8qARXGb0zg=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "pqBeqZE_dpY",
+      "providerTitle": "Rehat"
+    },
+    {
+      "kind": "album",
+      "title": "Celengan Rindu",
+      "artist": "Fiersa Besari",
+      "album": "Tempat Aku Pulang",
+      "src": "/assets/albums/fiersa-besari-tempat-aku-pulang.jpg",
+      "source": "https://yt3.googleusercontent.com/0U8-sBx-XXIA_1-kqum_LnyRfYroPT2KfWtgjw8oYthkWcUKl47PcSpRFibnOJHeuMxeS8cxRV7v8Ps=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "6NscX1AMzq0",
+      "providerTitle": "Celengan Rindu"
+    },
+    {
+      "kind": "album",
+      "title": "Separuh Aku",
+      "artist": "NOAH",
+      "album": "Seperti Seharusnya",
+      "src": "/assets/albums/noah-seperti-seharusnya.jpg",
+      "source": "https://yt3.googleusercontent.com/S5zHo36-Cq7XBZvW9LNEVjQ0C-2niKUkEMjfl097vE4fLpKgunjjePEj0cNnn4JtCLNiwutLy48e_tpXHQ=w800-h800-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "tstwxIh6xJw",
+      "providerTitle": "Separuh Aku"
+    },
+    {
+      "kind": "artist",
+      "artist": "Nadin Amizah",
+      "src": "/assets/artists/nadin-amizah.jpg",
+      "source": "https://yt3.googleusercontent.com/1MrTMYk3XQeTy0EDkJOOkRaHwV2jo-8Es2y8ksOyDThn1btv3VrtzRJy8PbRzVY1V-xj9DBaELpR8jnS=w800-h800-p-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "UCZhZaUHxvz-cxWFhYaWKmtw",
+      "providerTitle": "Nadin Amizah",
+      "crop": "YouTube Music portrait crop (-p); original pixels, no AI imagery"
+    },
+    {
+      "kind": "artist",
+      "artist": "Tulus",
+      "src": "/assets/artists/tulus.jpg",
+      "source": "https://yt3.googleusercontent.com/h8P1jEIZLM8lkMxNA6Nbq98b43wcqllJSNmcZTCRPAB-F6rG_0Nqw5w7fwou0PN1QGwSW5viwWD5NV0=w800-h800-p-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "UC_DHlXllTSMB8pTC38_leFg",
+      "providerTitle": "Tulus",
+      "crop": "YouTube Music portrait crop (-p); original pixels, no AI imagery"
+    },
+    {
+      "kind": "artist",
+      "artist": "Hindia",
+      "src": "/assets/artists/hindia.jpg",
+      "source": "https://yt3.googleusercontent.com/8ImMAMQSD4FA6-gdqCZWSFaB-drHvkdfiFcFAk7Mcyy56ctfWD-Xxno-CHfGC4L6Ql8aR61XT0vX0F4b=w800-h800-p-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "UCzhVLh7xVyH3MpqO_KY6SYg",
+      "providerTitle": "Hindia",
+      "crop": "YouTube Music portrait crop (-p); original pixels, no AI imagery"
+    },
+    {
+      "kind": "artist",
+      "artist": "Mahalini",
+      "src": "/assets/artists/mahalini.jpg",
+      "source": "https://yt3.googleusercontent.com/VdgLqr3Sno_U1IXj9qzk43azloCsjBeDy6MpFjfD8kMmco0AeL81qow0cpHynDfpaVlujCY11O7QO4d6=w800-h800-p-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "UCa1eYN7cwBQrOFQLt_K8c-Q",
+      "providerTitle": "Mahalini",
+      "crop": "YouTube Music portrait crop (-p); original pixels, no AI imagery"
+    },
+    {
+      "kind": "artist",
+      "artist": "Yura Yunita",
+      "src": "/assets/artists/yura-yunita.jpg",
+      "source": "https://yt3.googleusercontent.com/p2pHfw1TNl8utI7KtQJecfHN1BITD8w5myUEN3uFRSdCnUbwNm2U1_8NDAhotuk1iNZ8GA9mF9nVFsA=w800-h800-p-l90-rj",
+      "sourceSize": [
+        800,
+        800
+      ],
+      "providerId": "UCld1g5jDOANAYucxZxFqa2Q",
+      "providerTitle": "Yura Yunita",
+      "crop": "YouTube Music portrait crop (-p); original pixels, no AI imagery"
+    }
+  ],
+  "unresolved": []
+}

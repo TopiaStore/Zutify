@@ -1,0 +1,63 @@
+                                                                             
+                                                                     
+.yt-player__body > .yt-player__modes,
+.yt-player.is-video .yt-player__body > .yt-player__modes {
+  width: fit-content;
+  margin: 0 0 14px;
+  transform: none;
+  flex: none;
+}
+.yt-player__modes button:focus-visible,
+.yt-player__cover-open:focus-visible,
+.music-video__retry:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.yt-player__cover-open {
+  pointer-events: none;
+  flex: 1 1 auto;
+  min-height: 70px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.music-video--state { padding: 16px; text-align: center; }
+.music-video__status {
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+.music-video__status strong { font-size: 16px; line-height: 1.35; }
+.music-video__status p { margin: 0; font-size: 13px; line-height: 1.5; color: #ffffffe0; }
+.music-video__retry {
+  min-height: 44px;
+  border: 1px solid #ffffff50;
+  border-radius: 24px;
+  padding: 8px 18px;
+  color: #fff;
+  background: #ffffff1f;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+                                                                          
+.yt-player { overflow-y: auto; }
+.yt-player__stage { min-height: 150px; }
+.yt-player__top { flex: 0 0 auto; }
+.yt-player.is-video .yt-player__stage { min-height: 178px; }
+.yt-player.is-video .yt-player__top { position: relative; }
+@media (min-width: 900px) {
+  .yt-player.is-video .yt-player__stage { width: min(720px, 100%); }
+}
+@media (max-height: 700px) {
+  .yt-player__body { padding-top: 8px; }
+  .yt-player__body > .yt-player__modes,
+  .yt-player.is-video .yt-player__body > .yt-player__modes { margin-bottom: 9px; }
+  .music-video--state { padding: 8px 16px; }
+  .music-video__status { gap: 4px; }
+  .music-video__status > svg { display: none; }
+}

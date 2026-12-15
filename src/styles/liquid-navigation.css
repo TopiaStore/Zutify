@@ -1,0 +1,62 @@
+                                                                            
+                                                                                  
+.navigation-bar--liquid {
+  --lg-pill: rgba(255,255,255,.72); --lg-edge: rgba(255,255,255,.95);
+  --lg-icon: #4a4a4a; --lg-label: #626262; --lg-active: #e5384b; --lg-active-label: #c32b3d; --lg-note: #fff;
+  --lg-inset: 4px; --lg-pad: 20px; --lg-slot: 100px; --lg-width: 132px; --lg-height: 88px;
+  position: relative; width: 100%; max-width: 440px; height: 96px; margin-inline: auto;
+                                                                            
+                                                                            
+                                                                            
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: grab;
+}
+.navigation-bar--liquid[data-motion=drag] { cursor: grabbing; }
+.navigation-bar__background { position: absolute; inset: 0; z-index: 0; border-radius: 9999px; background: var(--lg-pill); -webkit-backdrop-filter: blur(calc(8px + 16px * var(--glass-strength,.72))) saturate(180%); backdrop-filter: blur(calc(8px + 16px * var(--glass-strength,.72))) saturate(180%); box-shadow: 0 24px 48px #0000001a, 0 8px 16px #0000000f, inset 0 1px 0 var(--lg-edge), inset 0 0 0 1.5px var(--lg-edge), inset 0 -10px 24px #ffffff59; pointer-events: none; }
+.navigation-bar__tabs { position: absolute; inset: 0; z-index: 2; display: flex; padding: 0 var(--lg-pad); }
+.navigation-bar__item { --lg-t: 0; flex: 1 1 0; min-width: 0; min-height: 44px; height: 100%; background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--lg-icon); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.navigation-bar__item > svg { display: block; width: 30px; height: 30px; flex: none; }
+.navigation-bar__item > span { font-size: 14px; font-weight: 600; letter-spacing: -.1px; line-height: 1.2; color: var(--lg-label); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navigation-bar__item[aria-current=page] { color: var(--lg-active); }
+.navigation-bar__item[aria-current=page] > span { color: var(--lg-active-label); }
+.navigation-bar__item:focus-visible { outline: 2px solid var(--lg-active-label); outline-offset: -6px; border-radius: 9999px; }
+@supports (color: color-mix(in srgb, red 50%, gray)) {
+  .navigation-bar__item, .navigation-bar__item[aria-current=page] { color: color-mix(in srgb, var(--lg-active) calc(var(--lg-t) * 100%), var(--lg-icon)); }
+  .navigation-bar__item > span, .navigation-bar__item[aria-current=page] > span { color: color-mix(in srgb, var(--lg-active-label) calc(var(--lg-t) * 100%), var(--lg-label)); }
+}
+                                                                       
+                                                                                 
+                                                                                 
+.navigation-bar__lens-track { position: absolute; inset: var(--lg-inset); z-index: 3; border-radius: 9999px; overflow: hidden; pointer-events: none; }
+.navigation-bar__lens-position {
+  position: absolute; left: calc(var(--lg-pad) - var(--lg-inset)); top: calc((100% - var(--lg-height)) / 2); margin-left: calc((var(--lg-slot) - var(--lg-width)) / 2);
+  width: var(--lg-width); height: var(--lg-height); pointer-events: none;
+}
+.navigation-bar:is([data-motion=drag],[data-motion=glide]) .navigation-bar__lens-position { will-change: transform; }
+.navigation-bar__lens {
+  position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 9999px; pointer-events: none; transform-origin: center;
+  opacity: 0; scale: .55; visibility: hidden; transition: opacity .18s ease, scale .22s cubic-bezier(.4,0,.6,1), visibility 0s linear .22s;
+  background: radial-gradient(40% 40% at 81% 22%, #ffffff8c, #ffffff00 74%), linear-gradient(180deg, #ffffff1a, #ffffff00 55%), #ffffff21;
+  -webkit-backdrop-filter: var(--lg-filter); backdrop-filter: var(--lg-filter);
+  box-shadow: inset 0 0 0 1.8px #fffffff2, inset 0 0 12px #ffffffcc, inset 0 -6px 14px #ffffff4d, 0 10px 24px #0000001a;
+}
+.navigation-bar__lens.is-visible { opacity: 1; scale: 1; visibility: visible; will-change: scale, opacity; transition: opacity .12s ease, scale .22s cubic-bezier(.2,0,.3,1), visibility 0s; }
+.navigation-bar[data-glass-mode=fallback] .navigation-bar__lens { -webkit-backdrop-filter: blur(6px) saturate(175%); backdrop-filter: blur(6px) saturate(175%); }
+.navigation-bar__lens::before { content: ''; position: absolute; left: 4.5%; top: 15%; width: 34%; height: 70%; border-radius: 50%; background: linear-gradient(90deg, #ffffff00 0%, #ffffff8c 34%, #ffffff1a 72%, #ffffff00 100%); filter: blur(2.5px); pointer-events: none; }
+.navigation-bar__lens::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; background: conic-gradient(from 200deg, #ff4d7e, #ff9f45, #ffe066, #7dffc0, #54c8ff, #8b7bff, #ff4d7e); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; opacity: .34; mix-blend-mode: screen; pointer-events: none; }
+.navigation-bar__defs { position: absolute; pointer-events: none; }
+                                                                          
+                                                                                  
+.navigation-bar[data-glass-mode=light] .navigation-bar__background { background: #f5f6f9f5; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.navigation-bar[data-glass-mode=light] .navigation-bar__lens { background: #ffffff42; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.navigation-bar[data-glass-mode=light] .navigation-bar__lens::before { filter: none; opacity: .2; }
+.appearance-choice__navbar { border-radius: 999px; color: #626262; }
+.appearance-choice__navbar > svg:first-child { color: #e5384b; }
+@media (max-width: 480px) {
+  .navigation-bar--liquid { --lg-pad: 14px; height: 84px; }
+  .navigation-bar__item { gap: 5px; }
+  .navigation-bar__item > svg { width: 26px; height: 26px; }
+  .navigation-bar__item > span { font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navigation-bar__lens { display: none; transition: none; will-change: auto; }
+}

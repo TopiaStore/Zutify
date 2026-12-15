@@ -1,0 +1,84 @@
+{
+  "id": "/?source=pwa",
+  "name": "Zutify — musik, lirik, dan koleksimu",
+  "short_name": "Zutify",
+  "description": "Musik dengan pencarian di bawah, koleksi pribadi, lirik tersinkron, dan statistik di profil.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "background_color": "#eef2f7",
+  "theme_color": "#eef2f7",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/icons/zutify-v1-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/zutify-v1-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/zutify-v1-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/zutify-v1-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Cari musik",
+      "short_name": "Cari",
+      "url": "/?section=search",
+      "icons": [
+        {
+          "src": "/icons/zutify-v1-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Koleksi musikmu",
+      "short_name": "Koleksi",
+      "url": "/?section=library",
+      "icons": [
+        {
+          "src": "/icons/zutify-v1-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Statistik musik",
+      "short_name": "Statistik",
+      "url": "/?section=profile#profile-statistics",
+      "icons": [
+        {
+          "src": "/icons/zutify-v1-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
