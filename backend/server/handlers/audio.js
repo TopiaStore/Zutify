@@ -184,6 +184,8 @@ module.exports = async function audioHandler(req, res) {
 
   try {
     let { source, info } = await resolveSource(false);
+    console.log('[TIMING] audio siap', videoId, (Date.now() - startedAt) + 'ms', savetubeUrl ? 'savetube' : 'youtube');
+    let loggedFirstByte = false;
 
     let range = parseRange(req.headers.range, info.total);
     if (range && range.unsatisfiable) {
@@ -228,6 +230,7 @@ module.exports = async function audioHandler(req, res) {
       });
 
       if (!part.stream) break;
+      if (!loggedFirstByte) { loggedFirstByte = true; console.log('[TIMING] audio byte-pertama', videoId, (Date.now() - startedAt) + 'ms'); }
       const sent = await pipeChunk(part.stream, res, requestedEnd - cursor + 1);
       relayed += sent;
       if (sent <= 0) break;

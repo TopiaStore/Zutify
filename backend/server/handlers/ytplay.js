@@ -395,6 +395,7 @@ module.exports = async function ytplayHandler(req, res) {
   // YouTube bahkan dicoba, lalu Apple bisa menambah lagi. Sekarang Savetube,
   // ekstraksi YouTube, dan Apple berjalan bersamaan; total tunggu = sumber
   // TERCEPAT, bukan jumlah semua sumber.
+  const t0 = Date.now();
   const resolveSource = async () => {
     const jobs = [];
     if (savetube.isEnabled()) {
@@ -433,6 +434,7 @@ module.exports = async function ytplayHandler(req, res) {
       jobs.forEach((job) => {
         job.then((value) => {
           pending -= 1;
+          console.log('[TIMING] ytplay', videoId, value ? value.source : 'gagal', (Date.now() - t0) + 'ms');
           if (value && (!best || order(value) < order(best))) best = value;
           if (value) {
             const rank = order(value);
@@ -450,6 +452,7 @@ module.exports = async function ytplayHandler(req, res) {
 
   try {
     await withDeadline(resolveSource, DEADLINE_MS);
+    console.log('[TIMING] ytplay selesai', videoId, source ? source.source : 'tanpa-sumber', (Date.now() - t0) + 'ms');
   } catch (error) {
     if (error && error.code === 'DEADLINE_EXCEEDED') {
       res.setHeader('Cache-Control', 'no-store');
