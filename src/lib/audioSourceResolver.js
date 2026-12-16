@@ -5,7 +5,23 @@ import { waitForPlayIntent } from './playback.js';
 // server's cooldown across selections so skipping tracks cannot spam retries.
 export function createAudioSourceResolver({ request = getApi, now = Date.now, timeoutMs = 23000, defaultCooldownMs = 6000, maxCooldownMs = 60000 } = {}) {
   let cooldownUntil = 0, cooldownError = null;
-  return async function resolveSource(params, { signal, onWait } = {}) {
+  // Permintaan identik yang sedang berjalan digabung: pemutar, layar lirik, dan
+  // pemuatan lagu berikutnya tidak lagi menembak /api/ytplay berkali-kali untuk
+  // lagu yang sama (itu memicu pembatasan dari penyedia dan menambah jeda).
+  const inflight = new Map();
+  const withAbort = (promise, signal) => {
+    if (!signal) return promise;
+    if (signal.aborted) return Promise.reject(new DOMException('Selection superseded', 'AbortError'));
+    return new Promise((resolve, reject) => {
+      const onAbort = () => reject(new DOMException('Selection superseded', 'AbortError'));
+      signal.addEventListener('abort', onAbort, { once: true });
+      promise.then(
+        (value) => { signal.removeEventListener('abort', onAbort); resolve(value); },
+        (error) => { signal.removeEventListener('abort', onAbort); reject(error); }
+      );
+    });
+  };
+  const resolveOnce = async function resolveSource(params, { signal, onWait } = {}) {
     let retries = 0;
     for (;;) {
       if (signal?.aborted) throw new DOMException('Selection superseded', 'AbortError');
@@ -41,6 +57,18 @@ export function createAudioSourceResolver({ request = getApi, now = Date.now, ti
         signal?.removeEventListener('abort', cancel);
       }
     }
+  };
+  return function resolveSource(params, options = {}) {
+    const key = String((params && params.v) || '');
+    if (!key) return resolveOnce(params, options);
+    let shared = inflight.get(key);
+    if (!shared) {
+      shared = resolveOnce(params, { onWait: options.onWait });
+      inflight.set(key, shared);
+      const clear = () => { if (inflight.get(key) === shared) inflight.delete(key); };
+      shared.then(clear, clear);
+    }
+    return withAbort(shared, options.signal);
   };
 }
 export const resolveAudioApi = createAudioSourceResolver();

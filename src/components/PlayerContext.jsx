@@ -509,7 +509,10 @@ export function PlayerProvider({ children, dataSaver = false }) {
     const id = nextId(true);
     if (!id) return false;
     // Sudah disiapkan lebih awal? Tetap pakai jalur cache di changeTrack.
-    warmNext(nextId(false));
+    // Lagu berikutnya dimuat belakangan supaya tidak berebut dengan lagu yang
+    // sedang dibuka sekarang (permintaan ganda memperlambat keduanya).
+    const upcoming = nextId(false);
+    setTimeout(() => warmNext(upcoming), 8000);
     return playTrack(id, true);
   }, [nextId, playTrack, warmNext]);
 
