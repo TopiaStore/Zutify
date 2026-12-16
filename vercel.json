@@ -1,4 +1,7 @@
 {
+  "regions": [
+    "sin1"
+  ],
   "functions": {
     "api/index.js": {
       "includeFiles": "{backend,shared}/**",

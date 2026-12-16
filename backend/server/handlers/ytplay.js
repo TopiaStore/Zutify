@@ -418,9 +418,32 @@ module.exports = async function ytplayHandler(req, res) {
 
     // Utamakan Apple hanya bila diminta lewat env, sisanya: siapa cepat dia dapat.
     const order = (value) => (value && value.source === 'apple' ? (apple.prefersApple() ? 0 : 2) : 1);
-    const ready = await Promise.all(jobs);
-    const winners = ready.filter(Boolean).sort((a, b) => order(a) - order(b));
-    source = winners[0] || null;
+    // Ambil sumber pertama yang siap, jangan menunggu yang paling lambat.
+    // Sumber utama (savetube/YouTube) langsung dipakai begitu selesai;
+    // Apple Music sebagai cadangan hanya menunggu sebentar sisanya.
+    const FALLBACK_GRACE_MS = 2500;
+    const PREFERRED_GRACE_MS = 1200;
+    source = await new Promise((resolveFirst) => {
+      let pending = jobs.length;
+      let best = null;
+      let timer = null;
+      let done = false;
+      const finish = (value) => { if (done) return; done = true; clearTimeout(timer); resolveFirst(value); };
+      if (!pending) return finish(null);
+      jobs.forEach((job) => {
+        job.then((value) => {
+          pending -= 1;
+          if (value && (!best || order(value) < order(best))) best = value;
+          if (value) {
+            const rank = order(value);
+            if (rank === 0) return finish(value);
+            if (rank === 1 && !(apple.prefersApple() && canApple && pending > 0)) return finish(value);
+            if (!timer) timer = setTimeout(() => finish(best), rank === 1 ? PREFERRED_GRACE_MS : FALLBACK_GRACE_MS);
+          }
+          if (pending === 0) finish(best);
+        }, () => { pending -= 1; if (pending === 0) finish(best); });
+      });
+    });
     if (!source && LEGACY_SAVETUBE) source = await legacySavetube(videoId).catch(() => null);
     return source;
   };
